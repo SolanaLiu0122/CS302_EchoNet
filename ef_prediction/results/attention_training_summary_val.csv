@@ -1,0 +1,2 @@
+n_val,n_seeds,fixed_epoch,mean_full_minus_diagonal_mae_pp,video_ci_low_pp,video_ci_high_pp,seeds_favoring_full
+24,3,3,-0.089225136,-0.15208315948645273,-0.020338880084455037,2

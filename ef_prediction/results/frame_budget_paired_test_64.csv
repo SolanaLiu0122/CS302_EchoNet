@@ -1,0 +1,2 @@
+candidate,control,extra_mae_pp,ci_low_pp,ci_high_pp,pipeline_time_saved_pct
+pretrained24,pretrained32,0.3174245591696163,-0.07737183782611881,0.6935256261312365,17.21789022448722

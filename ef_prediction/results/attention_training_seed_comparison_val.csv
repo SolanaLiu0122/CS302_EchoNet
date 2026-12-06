@@ -1,0 +1,4 @@
+seed,n_val,fixed_epoch,full_val_mae_pp,diagonal_val_mae_pp,full_minus_diagonal_mae_pp
+302,24,3,3.1473262,3.1276224,0.019704023
+303,24,3,3.747565,3.863905,-0.11633984
+304,24,3,3.6778877,3.8489273,-0.17103958
