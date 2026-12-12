@@ -1,0 +1,26 @@
+Chosen threshold: logit > -0.5
+
+Weights: output/dice_finetune/best.pt (epoch 1 of the BCE+Dice fine-tune).
+Rule used to choose:
+Pick the threshold with the highest pooled Dice on the validation set.
+The test set was not used.
+
+Validation Dice, same 1288 videos:
+
+threshold    dice_overall    dice_large (ED)    dice_small (ES)
+0            0.915108        0.901857           0.923427
+-0.5         0.916734        0.901343           0.926468
+-1.0         0.913173        0.895105           0.924681
+0.5          0.907761        0.895509           0.915397
+
+-0.5 is the highest overall, and the highest on ES.
+ED is slightly higher at 0 (0.901857) than at -0.5 (0.901343).
+Compared with threshold 0 on these same weights, overall Dice is higher by 0.001626.
+-1.0 is below 0. 0.5 is the lowest of the four.
+
+The same 1288 videos at threshold 0 during training scored 0.915108.
+This sweep matches that number.
+
+What will be reported later:
+Run the test set twice only: once at threshold 0, once at threshold -0.5.
+Do not try any other threshold on the test set.

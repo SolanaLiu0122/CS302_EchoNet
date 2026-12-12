@@ -1,0 +1,31 @@
+Comparison figures. Blue is the prediction. Green is the human contour.
+Left: official weights, logit > -0.5.
+Right: fine-tuned weights (epoch 1), logit > -0.5.
+The threshold is the same on both sides, so the picture shows the weight change.
+
+Rank 02  Too small  0X374099556945A9EA.avi
+  ES  Dice official = 0.508    Dice fine-tune = 0.596    change +0.089
+  image: 02_ES_Too_small.png
+
+Rank 09  Too small  0X20586B1BD35F38C9.avi
+  ED  Dice official = 0.598    Dice fine-tune = 0.588    change -0.010
+  image: 09_ED_Too_small.png
+
+Rank 05  Too small  0X4563D5F18EF850.avi
+  ED  Dice official = 0.811    Dice fine-tune = 0.827    change +0.016
+  ES  Dice official = 0.751    Dice fine-tune = 0.753    change +0.002
+  image: 05_ED-ES_Too_small.png
+
+Rank 01  Wrong place  0X52832AF3B2EE7826.avi
+  ED  Dice official = 0.309    Dice fine-tune = 0.442    change +0.133
+  ES  Dice official = 0.459    Dice fine-tune = 0.550    change +0.091
+  image: 01_ED-ES_Wrong_place.png
+
+These frames are validation examples chosen before the test run.
+They illustrate the error types. They are not the test-set score.
+
+What the pictures show:
+Rank 02 fills in more of the cavity toward the right side of the green contour. The lower tip is still missed. This frame's Dice rises by 0.089.
+Rank 09 barely changes. The blue region bulges a little farther past the right edge, and that frame's Dice drops by 0.010.
+Rank 05 end-diastole fills slightly more and Dice rises by 0.016. End-systole is almost the same and still misses the lower part.
+Rank 01 Dice rises, but the main blue region is still outside the green contour. The fine-tune grows that region; it does not move it into the traced cavity.

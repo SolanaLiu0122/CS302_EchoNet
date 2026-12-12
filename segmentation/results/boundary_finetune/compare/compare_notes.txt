@@ -1,0 +1,24 @@
+Comparison figures. Blue is the prediction. Green is the human contour.
+Left: Dice fine-tune, epoch 1, logit > -0.5.
+Right: boundary fine-tune, epoch 1, logit > -0.5.
+
+Rank 02  Too small  0X374099556945A9EA.avi
+  ES  Dice fine-tune = 0.596    boundary = 0.595    change -0.001
+  image: 02_ES_Too_small.png
+
+Rank 09  Too small  0X20586B1BD35F38C9.avi
+  ED  Dice fine-tune = 0.588    boundary = 0.590    change +0.002
+  image: 09_ED_Too_small.png
+
+Rank 01  Wrong place  0X52832AF3B2EE7826.avi
+  ED  Dice fine-tune = 0.442    boundary = 0.440    change -0.002
+  ES  Dice fine-tune = 0.550    boundary = 0.547    change -0.003
+  image: 01_ED-ES_Wrong_place.png
+
+These frames are validation examples. They are not the test-set score.
+
+What the pictures show:
+Rank 02 is still missing the lower tip. Dice changes by -0.001.
+Rank 09 still spills past the right edge. Dice changes by +0.002.
+Rank 01 is still outside the green contour on both frames. Dice changes by -0.002 and -0.003.
+The boundary term did not move these three cases, so the test set was not run.

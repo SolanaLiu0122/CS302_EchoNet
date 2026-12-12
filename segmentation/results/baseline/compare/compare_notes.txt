@@ -1,0 +1,27 @@
+Comparison figures. Blue is the prediction. Green is the human contour.
+
+Rank 02  Too small  0X374099556945A9EA.avi
+  ES  Dice 0 = 0.422    Dice -0.5 = 0.508    change +0.085
+  image: 02_ES_Too_small.png
+
+Rank 09  Too small  0X20586B1BD35F38C9.avi
+  ED  Dice 0 = 0.645    Dice -0.5 = 0.598    change -0.047
+  image: 09_ED_Too_small.png
+
+Rank 05  Too small  0X4563D5F18EF850.avi
+  ED  Dice 0 = 0.774    Dice -0.5 = 0.811    change +0.037
+  ES  Dice 0 = 0.712    Dice -0.5 = 0.751    change +0.040
+  image: 05_ED-ES_Too_small.png
+
+Rank 01  Wrong place  0X52832AF3B2EE7826.avi
+  ED  Dice 0 = 0.255    Dice -0.5 = 0.309    change +0.055
+  ES  Dice 0 = 0.280    Dice -0.5 = 0.459    change +0.179
+  image: 01_ED-ES_Wrong_place.png
+
+These frames are validation examples chosen before the test run.
+They illustrate the error types. They are not the test-set score.
+
+What the pictures show:
+Rank 02 and rank 05 are the intended effect. The blue region grows toward the missed part of the cavity, and that frame's Dice goes up.
+Rank 09 is the spill. The blue region was already near the right edge, and -0.5 pushes it outside the green contour, so that frame's Dice goes down.
+Rank 01 is still the wrong place. The blue region grows, so the Dice number goes up, but it still does not fill the cavity traced in green.

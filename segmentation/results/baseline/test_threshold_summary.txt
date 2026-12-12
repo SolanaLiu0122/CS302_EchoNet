@@ -1,0 +1,18 @@
+Test set, two thresholds only
+The threshold was chosen on the validation set. These runs only report it.
+Same 1276 test videos, same model. Loss does not use the threshold, so it stays 0.038024.
+
+                   threshold 0     threshold -0.5    change
+dice_overall         0.915704         0.917911      +0.0022
+dice_large (ED)      0.902950         0.904015      +0.0011
+dice_small (ES)      0.923655         0.926638      +0.0030
+iou_overall          0.844514         0.848277      +0.0038
+iou_large (ED)       0.823071         0.824842      +0.0018
+iou_small (ES)       0.858140         0.863304      +0.0052
+
+What this means:
+On videos that were not used to pick the threshold, -0.5 is still a little better than 0.
+The gain shows up on both ED and ES, and it is larger on ES.
+The size of the gain matches the validation set (overall Dice there was +0.0023).
+
+No other threshold was tried on the test set.

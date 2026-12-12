@@ -1,0 +1,22 @@
+Threshold -1 on the validation set
+Rule: a pixel is painted as left ventricle only when its score is greater than -1.
+Same official weights, same 1288 videos, same two frames per video. The test set was not used.
+The loss does not use the threshold, so it stays 0.038286.
+
+Compared with the official threshold of 0:
+
+                threshold 0    threshold -1    change
+Dice overall    0.914167       0.913274        -0.0009
+Dice ED         0.901018       0.896370        -0.0046
+Dice ES         0.922382       0.923988        +0.0016
+IoU overall     0.841904       0.840391        -0.0015
+IoU ED          0.819865       0.812201        -0.0077
+IoU ES          0.855946       0.858716        +0.0028
+
+What this means
+Lowering the threshold to -1 makes the painted region larger.
+On end-systole, the overlap rises a little. On end-diastole, it falls.
+The whole validation set is slightly worse, not better.
+So painting more pixels helps some small cavities, but on the large frames it spills outside the human contour often enough to cancel that gain.
+
+This is only one of the three thresholds. -0.5 and 0.5 have not been run.

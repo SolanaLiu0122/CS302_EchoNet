@@ -1,0 +1,14 @@
+split: test
+threshold: logit > -0.5
+videos: 1276
+frames: 2552
+device: cpu
+loss: 0.038024
+dice_overall: 0.917911
+dice_large: 0.904015
+dice_small: 0.926638
+iou_overall: 0.848277
+iou_large: 0.824842
+iou_small: 0.863304
+seconds_total: 369.89
+seconds_per_frame: 0.1449

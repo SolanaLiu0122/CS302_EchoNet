@@ -1,0 +1,15 @@
+split: val
+videos: 1288
+frames: 2576
+device: cpu
+parameters: 39633729
+loss: 0.038286
+dice_overall: 0.914167
+dice_large: 0.901018
+dice_small: 0.922382
+iou_overall: 0.841904
+iou_large: 0.819865
+iou_small: 0.855946
+seconds_total: 355.36
+seconds_per_frame: 0.1380
+threshold: logit > 0

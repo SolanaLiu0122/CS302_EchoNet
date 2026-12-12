@@ -1,0 +1,11 @@
+Test set results
+1276 videos, 2552 frames. The threshold was chosen on the validation set.
+Loss is 0.038024 at both rows because it does not use the threshold.
+
+Threshold     Dice overall   Dice ED     Dice ES     IoU overall    IoU ED      IoU ES
+0             0.915704       0.902950    0.923655    0.844514       0.823071    0.858140
+-0.5          0.917911       0.904015    0.926638    0.848277       0.824842    0.863304
+change        +0.002207      +0.001065   +0.002983   +0.003763      +0.001771   +0.005164
+
+ED is the large frame. ES is the small frame.
+Dice and IoU are pooled over all frames in the test set, not the average of per-video scores.

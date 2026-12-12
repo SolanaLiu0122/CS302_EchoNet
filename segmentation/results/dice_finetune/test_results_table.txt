@@ -1,0 +1,27 @@
+Test set results for the BCE+Dice fine-tune
+Weights: output/dice_finetune/best.pt (epoch 1).
+1276 videos, 2552 frames. The threshold was chosen on the validation set.
+Loss is 0.037852 at both fine-tune rows because it does not use the threshold.
+
+Fine-tuned weights
+
+Threshold     Dice overall   Dice ED     Dice ES     IoU overall    IoU ED      IoU ES
+0             0.916491       0.903884    0.924390    0.845854       0.824625    0.859411
+-0.5          0.918176       0.903764    0.927270    0.848730       0.824424    0.864403
+change        +0.001685      -0.000120   +0.002880   +0.002876      -0.000201   +0.004992
+
+Official weights, same test videos, already reported
+
+Threshold     Dice overall   Dice ED     Dice ES     IoU overall    IoU ED      IoU ES
+0             0.915704       0.902950    0.923655    0.844514       0.823071    0.858140
+-0.5          0.917911       0.904015    0.926638    0.848277       0.824842    0.863304
+
+Fine-tune minus official, same threshold
+
+Threshold     Dice overall   Dice ED     Dice ES
+0             +0.000787      +0.000934   +0.000735
+-0.5          +0.000265      -0.000251   +0.000632
+
+ED is the large frame. ES is the small frame.
+Dice and IoU are pooled over all frames in the test set, not the average of per-video scores.
+No other threshold was run on the test set.

@@ -1,0 +1,21 @@
+Chosen threshold: logit > -0.5
+
+Rule used to choose:
+Pick the threshold with the highest pooled Dice on the validation set.
+The test set was not used.
+
+Validation Dice, same 1288 videos:
+
+threshold    dice_overall    dice_large (ED)    dice_small (ES)
+0            0.914167        0.901018           0.922382
+-0.5         0.916508        0.901817           0.925753
+-1.0         0.913274        0.896370           0.923988
+0.5          0.906053        0.893221           0.914010
+
+-0.5 is the highest overall, and it is also the highest on ED and on ES.
+Compared with the official threshold 0, overall Dice is higher by 0.0023.
+-1.0 is slightly below 0. 0.5 is the lowest of the four.
+
+What will be reported later:
+Run the test set twice only: once at threshold 0, once at threshold -0.5.
+Do not try any other threshold on the test set.

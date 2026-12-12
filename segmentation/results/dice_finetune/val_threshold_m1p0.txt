@@ -1,0 +1,14 @@
+split: val
+threshold: logit > -1.0
+videos: 1288
+frames: 2576
+device: cuda
+loss: 0.038116
+dice_overall: 0.913173
+dice_large: 0.895105
+dice_small: 0.924681
+iou_overall: 0.840219
+iou_large: 0.810127
+iou_small: 0.859914
+seconds_total: 35.82
+seconds_per_frame: 0.0139

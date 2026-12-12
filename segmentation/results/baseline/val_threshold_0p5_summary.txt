@@ -1,0 +1,25 @@
+Threshold 0.5 on the validation set
+Rule: a pixel is inside the ventricle only when the model logit is greater than 0.5.
+Same 1288 validation videos as the baseline. Loss is unchanged because it does not use this threshold.
+
+Compared with the official rule (logit > 0):
+
+                   threshold 0     threshold 0.5     change
+dice_overall         0.914167         0.906053      -0.0081
+dice_large (ED)      0.901018         0.893221      -0.0078
+dice_small (ES)      0.922382         0.914010      -0.0084
+iou_overall          0.841904         0.828242      -0.0137
+iou_large (ED)       0.819865         0.807046      -0.0128
+iou_small (ES)       0.855946         0.841637      -0.0143
+
+What this means:
+0.5 asks the model to be more sure before it paints a pixel, so the mask gets smaller.
+Both ED and ES get worse. The drop is larger than the gain we saw at -0.5.
+This matches the error look: most bad cases were already too small, so shrinking the mask hurts them.
+
+Where 0.5 sits among the three trials:
+-1.0 is slightly worse than 0.
+-0.5 is slightly better than 0.
+0.5 is clearly worse than 0, and the worst of the three.
+
+The three validation trials are now finished. The test set has not been used.

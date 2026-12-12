@@ -1,0 +1,45 @@
+Error types for the 20 worst validation videos
+Images are in output/baseline/worst. Blue is the model prediction. Green is the human contour.
+Scores come from val_worst20.csv. Each score is that video's own Dice, not the pooled score for the whole split.
+
+Summary
+The main error is under-segmentation: the cavity is painted too small. Speckles outside the cavity are not the main problem.
+Lowering the decision threshold targets this under-segmentation. It does not fix cases where the model paints the wrong place.
+
+Three types
+1. Too small: the blue region stays inside the cavity but does not fill it. It often misses the apex at the bottom, or is too narrow from side to side.
+2. Wrong place: the blue region is not inside the human contour, or only a small piece is painted, sometimes with an extra blue blob beside the cavity.
+3. Shifted: the blue region and the green contour are misaligned. One side spills out while the other side is missed. This is not a uniform change in size.
+
+Rank  Filename                  Overall  ED     ES     Type         Where it shows
+01    0X52832AF3B2EE7826.avi    0.268    0.255  0.280  Wrong place  Both frames. The model paints only the lower-right corner.
+02    0X374099556945A9EA.avi    0.601    0.790  0.422  Too small    End-systole.
+03    0X22E82C3D081C819C.avi    0.679    0.716  0.659  Wrong place  End-diastole has an extra blue blob beside the cavity. Both frames are also under-filled.
+04    0X49620F7B3E4CA28A.avi    0.726    0.853  0.599  Too small    End-systole. The blue region becomes a thin strip. The image is dark.
+05    0X4563D5F18EF850.avi      0.736    0.774  0.712  Too small    Both frames. The lower part is missed.
+06    0X449BDE33FCD6216B.avi    0.737    0.610  0.805  Too small    End-diastole. The lower part is missed.
+07    0X1F636F27771CFA8A.avi    0.757    0.718  0.781  Shifted      Both frames. The top spills out and the bottom is missed.
+08    0X4E7CB9094C0B9DE1.avi    0.762    0.749  0.771  Too small    End-diastole. The lower part is missed.
+09    0X20586B1BD35F38C9.avi    0.763    0.645  0.831  Too small    End-diastole. The blue region is short and narrow.
+10    0X6629C6225F411536.avi    0.767    0.695  0.813  Too small    End-diastole. The lower part is missed.
+11    0X16902A1B1A139923.avi    0.779    0.675  0.830  Too small    End-diastole. The blue region is too narrow.
+12    0X62473A8FCF726A75.avi    0.782    0.807  0.764  Shifted      End-diastole sits too high. End-systole is too small. A bright vertical line crosses the image.
+13    0X6CA2B6C0070FF76.avi     0.782    0.856  0.734  Too small    End-systole. The lower part is missed.
+14    0X110A2E1C465B1B53.avi    0.783    0.725  0.812  Too small    End-diastole. The lower part is missed, mildly.
+15    0X5E9392E23CEAD967.avi    0.788    0.683  0.846  Too small    End-diastole. The lower part is missed.
+16    0X63A60FC760B18850.avi    0.790    0.692  0.846  Too small    End-diastole. The lower part is missed.
+17    0X54B01A56E95D4A2E.avi    0.794    0.741  0.830  Shifted      End-diastole spills slightly at the bottom. End-systole misses the bottom.
+18    0X2AC09763183674E8.avi    0.797    0.675  0.912  Shifted      End-diastole is shifted to the right and misses the left side.
+19    0X6CA712DE9D936CB3.avi    0.799    0.799  0.799  Too small    End-systole. The left and lower edges are missed.
+20    0X6C124671AA84BFE1.avi    0.808    0.794  0.818  Too small    Both frames are too narrow, and the blue region breaks in the middle. A dark band crosses the cavity.
+
+Counts
+Too small      14 videos: 02, 04, 05, 06, 08, 09, 10, 11, 13, 14, 15, 16, 19, 20
+Wrong place     2 videos: 01, 03
+Shifted         4 videos: 07, 12, 17, 18
+Outside speckles are not the main problem in these 20 videos. Only 03 has an extra blob beside the cavity.
+
+What this means for the next experiment
+Lowering the threshold is meant to grow the blue region in the "too small" cases.
+It will not fix a wrong-place case such as 01.
+Where the blue region already crosses the green contour, a lower threshold can spill farther. Whether the whole validation set improves is decided by the pooled Dice.

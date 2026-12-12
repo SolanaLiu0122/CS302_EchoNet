@@ -1,0 +1,12 @@
+split: test
+tag: official_m0p5
+weights: /dkucc/group/courses/cs302-2627-s2/rl384/dynamic/weights/deeplabv3_resnet50_random.pt
+threshold: logit > -0.5
+videos: 1276
+frames: 2552
+dice_pooled: 0.917911
+dice_mean_video: 0.914548
+fail_count_dice_below_0.5: 0
+fail_rate_dice_below_0.5: 0.000000
+hd95_mean_frame: 3.2261
+seconds_total: 43.74

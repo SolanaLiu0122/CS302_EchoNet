@@ -1,0 +1,12 @@
+split: test
+tag: dice_0p0
+weights: /dkucc/group/courses/cs302-2627-s2/rl384/dynamic/output/dice_finetune/best.pt
+threshold: logit > 0.0
+videos: 1276
+frames: 2552
+dice_pooled: 0.916491
+dice_mean_video: 0.912800
+fail_count_dice_below_0.5: 0
+fail_rate_dice_below_0.5: 0.000000
+hd95_mean_frame: 3.2323
+seconds_total: 43.17
